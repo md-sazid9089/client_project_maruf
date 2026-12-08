@@ -1,0 +1,6 @@
+{
+  "name": "blackbull.live",
+  "description": "Cinema streaming platform featuring personalized watchlists, offline downloads, cross-platform syncing, server provider switching, resolution selection, and tiered subscription plans.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>blackbull.live — Cinema Streaming Platform</title>
+    <meta
+      name="description"
+      content="blackbull.live — Stream cinema in 4K UHD with multi-server provider routing, offline downloads, cross-platform sync, and personalized recommendations."
+    />
+    <meta property="og:title" content="blackbull.live — Cinema Streaming Platform" />
+    <meta
+      property="og:description"
+      content="Stream cinema in 4K UHD with multi-server provider routing, offline downloads, cross-platform sync, and personalized recommendations."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <!-- Animated Logo Preloader -->
+    <div
+      id="preloader"
+      class="preloader"
+      role="status"
+      aria-label="Loading blackbull.live"
+    >
+      <div class="preloader-glow" aria-hidden="true"></div>
+      <div class="preloader-center">
+        <div class="preloader-emblem-box">
+          <img
+            src="/assets/aistudio/IMG_4475_04a0b0a3.png"
+            alt="blackbull.live emblem"
+            referrerpolicy="no-referrer"
+            class="preloader-emblem animate-bull-emblem"
+          />
+          <div class="preloader-sweep animate-bull-sweep" aria-hidden="true"></div>
+        </div>
+
+        <img
+          src="/assets/aistudio/BLACKBULL_098bc497.png"
+          alt="BLACK BULL"
+          referrerpolicy="no-referrer"
+          class="preloader-wordmark"
+        />
+
+        <div class="preloader-progress-track">
+          <div class="preloader-progress-bar"></div>
+        </div>
+        <p class="preloader-domain">blackbull.live</p>
+        <p class="preloader-tagline">Stream Beyond Limits · 4K Cinema, Anywhere</p>
+      </div>
+
+      <button type="button" id="skip-preloader-btn" class="preloader-skip-btn">
+        Skip Intro
+      </button>
+    </div>
+
+    <!-- Top Sticky Navigation Bar -->
+    <header id="site-header" class="site-header">
+      <div class="header-inner">
+        <!-- Brand Lockup: Animated Bull PNG + 6x BLACK BULL Typo Logo -->
+        <button
+          type="button"
+          class="brand-button"
+          data-nav="home"
+          aria-label="blackbull.live Home"
+        >
+          <img
+            src="/assets/aistudio/IMG_4475_04a0b0a3.png"
+            alt="blackbull.live icon"
+            referrerpolicy="no-referrer"
+            class="brand-icon animate-bull-icon"
+          />
+          <span class="brand-wordmark-wrap">
+            <img
+              src="/assets/aistudio/BLACKBULL_098bc497.png"
+              alt="BLACK BULL"
+              referrerpolicy="no-referrer"
+              class="brand-wordmark"
+            />
+          </span>
+        </button>
+
+        <!-- Primary Desktop Navigation -->
+        <nav aria-label="Primary navigation" class="desktop-nav">
+          <button type="button" class="nav-link is-active" data-nav="home">Home</button>
+          <button type="button" class="nav-link" data-nav="browse">Catalog</button>
+          <button type="button" class="nav-link" data-nav="watchlist">My List</button>
+          <button type="button" class="nav-link" data-nav="downloads">Downloads</button>
+          <button type="button" class="nav-link" data-nav="plans">Plans</button>
+        </nav>
+
+        <!-- Top-Side Movie Search Bar + Account Action -->
+        <div class="header-actions">
+          <form id="top-search-form" class="top-search-form">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              id="top-search-input"
+              type="text"
+              placeholder="Search movies..."
+              aria-label="Top movie search bar"
+              class="top-search-input"
+            />
+            <button
+              type="button"
+              id="top-search-clear"
+              class="search-clear-btn is-hidden"
+              aria-label="Clear top movie search"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </form>
+
+          <button type="button" id="header-auth-btn" class="btn-primary btn-sm">
+            Sign In
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Mobile Nav & Search Row -->
+      <div class="mobile-header-row">
+        <nav aria-label="Mobile navigation" class="mobile-nav cinema-scroll">
+          <button type="button" class="mobile-nav-link is-active" data-nav="home">Home</button>
+          <button type="button" class="mobile-nav-link" data-nav="browse">Catalog</button>
+          <button type="button" class="mobile-nav-link" data-nav="watchlist">My List</button>
+          <button type="button" class="mobile-nav-link" data-nav="downloads">Downloads</button>
+          <button type="button" class="mobile-nav-link" data-nav="plans">Plans</button>
+        </nav>
+
+        <form id="mobile-search-form" class="mobile-search-form">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="mobile-search-input"
+            type="text"
+            placeholder="Search movies..."
+            aria-label="Mobile movie search bar"
+            class="top-search-input"
+          />
+          <button
+            type="button"
+            id="mobile-search-clear"
+            class="search-clear-btn is-hidden"
+            aria-label="Clear mobile movie search"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </header>
+
+    <!-- Offline Mode Banner -->
+    <div id="offline-ribbon" class="offline-ribbon is-hidden">
+      <span id="offline-ribbon-text">Offline Mode Active</span>
+    </div>
+
+    <!-- Main Application Viewport -->
+    <main id="main-content" class="main-content"></main>
+
+    <!-- Professional Cinema Footer + Footer Ad GIF Taskbar -->
+    <footer id="site-footer" class="site-footer">
+      <div id="footer-ad-taskbar-root" class="footer-ad-bar-wrap"></div>
+
+      <div class="footer-container">
+        <div class="footer-grid">
+          <!-- Brand Column -->
+          <div class="footer-brand-col">
+            <div class="footer-brand-lockup">
+              <img
+                src="/assets/aistudio/IMG_4475_04a0b0a3.png"
+                alt="blackbull.live icon"
+                referrerpolicy="no-referrer"
+                class="footer-brand-icon animate-bull-icon"
+              />
+              <span class="footer-wordmark-wrap">
+                <img
+                  src="/assets/aistudio/BLACKBULL_098bc497.png"
+                  alt="BLACK BULL"
+                  referrerpolicy="no-referrer"
+                  class="footer-wordmark"
+                />
+              </span>
+            </div>
+            <p class="footer-tagline">Stream Beyond Limits — 4K Cinema, Anywhere.</p>
+            <p class="footer-desc">
+              blackbull.live delivers studio-mastered cinema in 4K UHD HDR10+ with adaptive multi-CDN server routing, local offline playback, and seamless cross-device continuity.
+            </p>
+            <p class="footer-specs">4K UHD · Dolby Atmos · LL-HLS / CMAF · Global Edge CDN</p>
+          </div>
+
+          <!-- Categories Column -->
+          <div>
+            <h3 class="footer-col-title">Browse Categories</h3>
+            <ul class="footer-links">
+              <li><button type="button" class="footer-link-btn" data-footer-genre="Sci-Fi">Sci-Fi Cinema</button></li>
+              <li><button type="button" class="footer-link-btn" data-footer-genre="Thriller">Thriller Cinema</button></li>
+              <li><button type="button" class="footer-link-btn" data-footer-genre="Crime">Crime Cinema</button></li>
+              <li><button type="button" class="footer-link-btn" data-footer-genre="Action">Action Cinema</button></li>
+              <li><button type="button" class="footer-link-btn" data-footer-genre="Mystery">Mystery Cinema</button></li>
+              <li><button type="button" class="footer-link-btn" data-footer-genre="Drama">Drama Cinema</button></li>
+            </ul>
+          </div>
+
+          <!-- Platform Features Column -->
+          <div>
+            <h3 class="footer-col-title">Platform Features</h3>
+            <ul class="footer-links">
+              <li><button type="button" class="footer-link-btn" data-nav="home">iStream Adaptive Player</button></li>
+              <li><button type="button" class="footer-link-btn" data-nav="browse">Full Film Catalog</button></li>
+              <li><button type="button" class="footer-link-btn" data-nav="watchlist">Personalized Watchlist</button></li>
+              <li><button type="button" class="footer-link-btn" data-nav="downloads">Offline Downloads &amp; Sync</button></li>
+            </ul>
+          </div>
+
+          <!-- Membership & Support Column -->
+          <div>
+            <h3 class="footer-col-title">Membership &amp; Billing</h3>
+            <ul class="footer-links">
+              <li><button type="button" class="footer-link-btn" data-nav="plans">Standard HD Plan</button></li>
+              <li><button type="button" class="footer-link-btn" data-nav="plans">BlackBull Pro 4K</button></li>
+              <li><button type="button" class="footer-link-btn" data-nav="plans">Bull Cinema Ultimate</button></li>
+              <li><span class="footer-support-email">support@blackbull.live</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-credit-row">
+            <span>© 2026 blackbull.live Inc. All rights reserved.</span>
+            <span aria-hidden="true" class="sep">·</span>
+            <span class="credit-author">Developed by illusion factory</span>
+          </div>
+          <div class="footer-legal-links">
+            <button type="button" class="footer-legal-btn" data-nav="plans">Subscription Terms</button>
+            <button type="button" class="footer-legal-btn" data-nav="downloads">Offline Cache Policy</button>
+            <span>24/7 Edge CDN Status</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Last Movie Request Bar in Footer -->
+      <div class="footer-request-bar-wrap">
+        <div class="container-xl footer-request-inner">
+          <div class="footer-request-card">
+            <div class="footer-request-copy">
+              <h3 class="footer-request-title">Request a Movie</h3>
+              <p class="footer-request-sub">
+                Want a specific film on blackbull.live? Enter the movie name and your email to get notified when it arrives.
+              </p>
+            </div>
+
+            <form id="footer-request-form" class="footer-request-form" novalidate>
+              <input
+                id="footer-request-movie"
+                type="text"
+                required
+                minlength="2"
+                maxlength="120"
+                placeholder="Movie name (e.g., Dune: Part Two)"
+                aria-label="Requested movie name"
+                class="footer-request-input"
+              />
+              <input
+                id="footer-request-email"
+                type="email"
+                required
+                maxlength="120"
+                placeholder="Your email address"
+                aria-label="Your email address"
+                class="footer-request-input"
+              />
+              <button type="submit" id="footer-request-submit" class="btn-primary btn-sm">
+                Request Movie
+              </button>
+            </form>
+          </div>
+          <p id="footer-request-feedback" class="footer-request-feedback is-hidden" role="status"></p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal, Drawer, Player & Toast Portals -->
+    <div id="modal-root"></div>
+    <div id="player-root"></div>
+    <div id="toast-root"></div>
+
+    <script type="module" src="/src/js/app.js"></script>
+  </body>
+</html>
