@@ -1,5 +1,5 @@
 import { createAdManager } from './ads.js';
-import { api, setAuthToken } from './api.js';
+import { api, loadDemoUser, resetDemoUser, setAuthToken } from './api.js';
 import { renderMovieArtworkHtml, wireArtworkFallbacks } from './artwork.js';
 import {
   deleteOfflineMoviePackage,
@@ -1326,7 +1326,7 @@ function bindMainViewEvents() {
         openAuthModal();
         return;
       }
-      openCheckoutModal(plan);
+      notify(`Payments are disabled in this frontend demo — ${plan.name} cannot be purchased yet.`);
     });
   });
 }
@@ -1521,7 +1521,7 @@ function openAccountDrawer() {
 
         <button type="button" id="drawer-logout-btn" class="btn-ghost btn-sm" style="width:100%;">
           ${ICONS.logout}
-          <span>Sign Out</span>
+          <span>Reset Demo Data</span>
         </button>
       </div>
     </div>
@@ -1542,12 +1542,12 @@ function openAccountDrawer() {
     try {
       await api.logout();
     } catch {
-      // Ignore logout network failures
+      // Ignore logout failures
     }
     setAuthToken(null);
-    state.user = null;
+    state.user = resetDemoUser();
     closeModal();
-    notify('Signed out');
+    notify('Demo data reset');
     await refreshRecommendations();
     renderMain();
   });
@@ -2016,7 +2016,7 @@ function bindChromeEvents() {
 
   dom.headerAuthBtn?.addEventListener('click', () => {
     if (state.user) openAccountDrawer();
-    else openAuthModal();
+    else notify('Accounts are disabled in this frontend demo build.');
   });
 
   const handleTopInput = (val) => {
@@ -2107,6 +2107,10 @@ async function bootstrap() {
   initPreloader();
   bindChromeEvents();
   adManager.mountFooterAd(dom.footerAdRoot);
+
+  // Frontend-only demo build: a local demo profile enables watchlist,
+  // likes, downloads, and sync UI without a backend or real accounts.
+  state.user = loadDemoUser();
 
   // Hero 6s auto-advance timer
   window.setInterval(() => {

@@ -257,6 +257,7 @@ export function openIStreamPlayer({
               .join('')}
           </div>
           ${streamEndpoint ? `<p class="font-mono" style="margin-top:0.75rem;font-size:0.625rem;color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeHtml(streamEndpoint)}">${escapeHtml(streamEndpoint)}</p>` : ''}
+          <p style="margin-top:0.5rem;font-size:0.625rem;color:#f59e0b;">Demo build — playback is simulated. No real video stream is delivered.</p>
         </div>
       `;
     } else if (activePanel === 'resolution') {
@@ -409,6 +410,8 @@ export function openIStreamPlayer({
               <span id="player-top-server"></span>
               <span aria-hidden="true">·</span>
               <span id="player-top-res" class="font-mono" style="color:#e2e8f0;"></span>
+              <span aria-hidden="true">·</span>
+              <span class="font-mono" style="color:#f59e0b;letter-spacing:0.04em;">SIMULATED PREVIEW</span>
             </div>
             <h2 style="font-size:1.0625rem;font-weight:700;color:#fff;">${escapeHtml(movie.title)}</h2>
           </div>
